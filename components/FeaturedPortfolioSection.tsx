@@ -1,42 +1,13 @@
 import React from "react";
 import Link from "next/link";
+import { sampleProjects } from "@/constants/projects";
 
-export const featuredProjects = [
-  {
-    slug: "alpine-velocity",
-    title: "Alpine Velocity",
-    category: "Commercial / Drohne",
-    year: "2026",
-    image: "/images/alpine-velocity-drone.jpg",
-    description: "Dynamische Drohnenaufnahmen und cineastische Verfolgungsfahrten in den Schweizer Alpen.",
-  },
-  {
-    slug: "urban-pulse",
-    title: "Urban Pulse",
-    category: "Imagefilm / Commercial",
-    year: "2026",
-    image: "/images/urban-pulse-car.jpg",
-    description: "Emotionale Markengeschichte mit Fokus auf modernste Sony FX3 Optik und rhythmisches Editing.",
-  },
-  {
-    slug: "silent-horizons",
-    title: "Silent Horizons",
-    category: "Aerial Cinematography",
-    year: "2026",
-    image: "/images/1.png00086400.jpg",
-    description: "Majestätische Luftaufnahmen bei Sonnenaufgang über den Bergketten von Appenzell.",
-  },
-  {
-    slug: "craft-and-passion",
-    title: "Craft & Passion",
-    category: "Dokumentarfilm",
-    year: "2026",
-    image: "/images/2.png00086400.jpg",
-    description: "Hinter den Kulissen: Ein authentischer Einblick in Handwerk, Präzision und filmische Leidenschaft.",
-  },
-];
+export const featuredProjects = sampleProjects;
 
 export default function FeaturedPortfolioSection() {
+  const heroProject = featuredProjects[0];
+  const gridProjects = featuredProjects.slice(1);
+
   return (
     <section className="py-20 px-4 sm:px-8 lg:px-12 border-t border-white/5 bg-cinematic-black">
       <div className="max-w-[1400px] mx-auto">
@@ -49,39 +20,83 @@ export default function FeaturedPortfolioSection() {
 
             <Link
               href="/projekte"
-              className="text-[11px] sm:text-xs uppercase tracking-wider text-muted-grey hover:text-champagne transition-colors inline-flex items-center gap-1.5 group whitespace-nowrap shrink-0 leading-none"
+              className="group inline-flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs uppercase tracking-wider text-muted-grey hover:text-champagne transition-colors shrink-0"
             >
-              <span className="sm:hidden">Alle Arbeiten</span>
-              <span className="hidden sm:inline">Alle Arbeiten ansehen</span>
-              <span className="inline-flex items-center -translate-y-[1px] shrink-0">
-                <svg
-                  className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1 text-champagne/80 group-hover:text-champagne"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  aria-hidden="true"
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                </svg>
-              </span>
+              <span>Alle Arbeiten ansehen</span>
+              <span className="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
             </Link>
           </div>
 
-          {/* Heading: Centered on mobile & when 2 lines (< lg), Left-aligned on 1 line (lg+) */}
-          <h2 className="text-3xl sm:text-5xl font-headline font-bold text-warm-white text-center lg:text-left">
+          {/* Headline on its own full line */}
+          <h2 className="text-2xl sm:text-4xl md:text-5xl font-headline font-bold text-warm-white">
             Bilder, die im Gedächtnis bleiben.
           </h2>
         </div>
 
+        {/* 1. Top Featured Hero Spotlight Project */}
+        {heroProject && (
+          <Link
+            href={`/projekte/${heroProject.slug}`}
+            className="group block bg-charcoal border border-white/10 rounded-2xl overflow-hidden hover-zoom-cinematic mb-8 sm:mb-10 hover:border-champagne/30 transition-all shadow-2xl"
+          >
+            <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+              {/* Media Container */}
+              <div className="lg:col-span-7 relative aspect-[16/9] lg:aspect-auto min-h-[260px] sm:min-h-[360px] lg:min-h-[440px] overflow-hidden bg-cinematic-black">
+                <img
+                  src={heroProject.image}
+                  alt={heroProject.title}
+                  className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-charcoal/80 via-transparent to-transparent pointer-events-none lg:hidden" />
+              </div>
+
+              {/* Content Container */}
+              <div className="lg:col-span-5 p-7 sm:p-10 lg:p-12 flex flex-col justify-between relative overflow-hidden bg-charcoal">
+                {/* Subtle Watermark */}
+                <div
+                  aria-hidden="true"
+                  className="absolute -top-4 -right-4 text-5xl sm:text-7xl font-headline font-black text-white/[0.04] group-hover:text-champagne/10 transition-colors duration-300 select-none pointer-events-none tracking-wider uppercase"
+                >
+                  {heroProject.category}
+                </div>
+
+                <div className="relative z-10">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-champagne/10 border border-champagne/20 text-[10px] sm:text-xs uppercase tracking-widest text-champagne font-semibold mb-4 sm:mb-6">
+                    <span className="w-1.5 h-1.5 rounded-full bg-champagne animate-pulse" />
+                    <span>HIGHLIGHT PROJEKT</span>
+                  </div>
+
+                  <h3 className="text-3xl sm:text-4xl lg:text-5xl font-headline font-bold text-warm-white group-hover:text-champagne transition-colors mb-4 leading-tight">
+                    {heroProject.title}
+                  </h3>
+
+                  <p className="text-sm sm:text-base text-muted-grey font-body leading-relaxed mb-6 max-w-md">
+                    {heroProject.description}
+                  </p>
+                </div>
+
+                <div className="relative z-10 pt-4 border-t border-white/10 flex items-center justify-between">
+                  <span className="text-xs uppercase tracking-wider text-muted-grey font-medium">
+                    {heroProject.category} &bull; {heroProject.year}
+                  </span>
+                  <div className="inline-flex items-center gap-2 text-xs uppercase tracking-wider text-champagne font-semibold group-hover:translate-x-1 transition-transform">
+                    <span>Projekt ansehen</span>
+                    <span>&rarr;</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </Link>
+        )}
+
+        {/* 2. Balanced 2x2 Grid for the Remaining 4 Projects */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-          {featuredProjects.map((project) => (
+          {gridProjects.map((project) => (
             <Link
               key={project.slug}
               href={`/projekte/${project.slug}`}
-              className="group block bg-charcoal border border-white/10 rounded-xl overflow-hidden hover-zoom-cinematic"
+              className="group block bg-charcoal border border-white/10 rounded-xl overflow-hidden hover-zoom-cinematic hover:border-champagne/30 transition-colors"
             >
-              {/* 1.035 Hover Zoom thumbnail (Slide 18) */}
               <div className="relative aspect-[16/9] w-full overflow-hidden bg-cinematic-black">
                 <img
                   src={project.image}
@@ -91,7 +106,6 @@ export default function FeaturedPortfolioSection() {
               </div>
 
               <div className="p-6 sm:p-8 relative overflow-hidden">
-                {/* Subtle Category Watermark on Right Side */}
                 <div
                   aria-hidden="true"
                   className="absolute top-2 right-4 text-xl sm:text-2xl lg:text-3xl font-headline font-black text-white/[0.05] group-hover:text-champagne/15 transition-colors duration-300 select-none pointer-events-none tracking-wider uppercase max-w-[70%] text-right truncate"
@@ -108,9 +122,7 @@ export default function FeaturedPortfolioSection() {
                   </p>
                   <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-warm-white font-medium group-hover:translate-x-1 transition-transform">
                     <span>Projekt ansehen</span>
-                    <svg className="w-3.5 h-3.5 text-champagne shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                    </svg>
+                    <span className="text-champagne">&rarr;</span>
                   </div>
                 </div>
               </div>
@@ -121,4 +133,3 @@ export default function FeaturedPortfolioSection() {
     </section>
   );
 }
-

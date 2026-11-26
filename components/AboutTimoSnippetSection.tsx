@@ -11,9 +11,9 @@ export default function AboutTimoSnippetSection() {
           <div className="lg:col-span-5">
             <div className="relative aspect-[4/5] rounded-xl overflow-hidden bg-charcoal border border-white/10 hover-zoom-cinematic">
               <img
-                src="/images/timo-gear-sony-fx3.jpg"
-                alt="Timo's Sony FX3 Cinema Kamera"
-                className="w-full h-full object-cover"
+                src="/images/introducing-timo.jpg"
+                alt="Timo mit Sony FX3 Cinema Kamera"
+                className="w-full h-full object-cover object-top"
               />
               <div className="absolute bottom-0 inset-x-0 p-6 bg-gradient-to-t from-cinematic-black/90 to-transparent">
                 <div className="text-xs tracking-wider uppercase text-champagne font-semibold mb-1">

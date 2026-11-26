@@ -4,19 +4,24 @@ import HeroEyebrow from "@/components/HeroEyebrow";
 
 export default function HeroSection() {
   return (
-    <section className="relative min-h-[auto] sm:min-h-[90vh] flex flex-col justify-start sm:justify-center items-center px-4 sm:px-8 lg:px-12 overflow-hidden">
-      {/* Background Film Still with Cinematic Gradient Overlay */}
+    <section className="relative min-h-screen flex flex-col justify-center items-center px-4 sm:px-8 lg:px-12 overflow-hidden">
+      {/* Background Film Still / Ambient Looping Drone Video with Cinematic Gradient Overlay */}
       <div className="absolute inset-0 z-0">
-        <img
-          src="/images/swiss-alps-drone.jpg"
-          alt="Cineastische Alpen-Luftaufnahme Hintergrund"
-          className="w-full h-full object-cover opacity-35 scale-100 hover-zoom-cinematic transition-transform duration-[12s]"
+        <video
+          src="/images/Drone.mov"
+          autoPlay
+          loop
+          muted
+          playsInline
+          poster="/images/swiss-alps-drone.jpg"
+          className="w-full h-full object-cover opacity-60 sm:opacity-75 scale-100 transition-opacity duration-1000"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-cinematic-black via-cinematic-black/60 to-cinematic-black/90" />
+        {/* Balanced cinematic gradient for rich visibility + text readability */}
+        <div className="absolute inset-0 bg-gradient-to-t from-cinematic-black via-cinematic-black/35 to-cinematic-black/65" />
       </div>
 
-      {/* Hero Content */}
-      <div className="relative z-10 max-w-6xl mx-auto text-center pt-6 pb-12 sm:py-24">
+      {/* Hero Content positioned comfortably below the fixed frosted header */}
+      <div className="relative z-10 max-w-6xl mx-auto text-center pt-28 pb-16 sm:pt-36 sm:pb-24">
         {/* Animated Typing & Gliding Eyebrow */}
         <HeroEyebrow />
 

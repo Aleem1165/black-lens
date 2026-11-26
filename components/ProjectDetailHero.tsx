@@ -5,12 +5,14 @@ interface ProjectDetailHeroProps {
   title: string;
   category: string;
   image: string;
+  video?: string;
 }
 
 export default function ProjectDetailHero({
   title,
   category,
   image,
+  video,
 }: ProjectDetailHeroProps) {
   return (
     <div className="mb-16 text-center">
@@ -25,8 +27,19 @@ export default function ProjectDetailHero({
         {title}
       </h1>
 
-      <LightboxImage src={image} alt={title} />
+      {video ? (
+        <div className="relative aspect-[16/9] w-full rounded-xl overflow-hidden bg-charcoal border border-white/10 shadow-2xl">
+          <video
+            src={video}
+            controls
+            playsInline
+            poster={image}
+            className="w-full h-full object-cover"
+          />
+        </div>
+      ) : (
+        <LightboxImage src={image} alt={title} />
+      )}
     </div>
   );
 }
-

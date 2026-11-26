@@ -4,6 +4,7 @@ export interface Project {
   category: string;
   year: string;
   image: string;
+  video?: string;
   stills: string[];
   description: string;
 }
@@ -15,8 +16,10 @@ export const sampleProjects: Project[] = [
     category: "Commercial / Drohne",
     year: "2026",
     image: "/images/alpine-velocity-drone.jpg",
+    video: "/images/Drone.mov",
     stills: [
       "/images/swiss-alps-drone.jpg",
+      "/images/49f1d39f-728f-41fa-90f9-ef38f9d39bd4.png",
       "/images/22188934-f632-446e-94cf-52e31996e777.avif",
     ],
     description: "Dynamische Drohnenaufnahmen und cineastische Verfolgungsfahrten in den Schweizer Alpen.",
@@ -26,12 +29,29 @@ export const sampleProjects: Project[] = [
     title: "Urban Pulse",
     category: "Imagefilm / Commercial",
     year: "2026",
-    image: "/images/urban-pulse-car.jpg",
+    image: "/images/DSC01379.JPG",
+    video: "/images/Car.mov",
     stills: [
+      "/images/DSC01378.JPG",
+      "/images/DSC01379.JPG",
+      "/images/DSC01541.JPG",
+      "/images/20260313_171129902_iOS.JPG",
+      "/images/20260313_171253340_iOS.JPG",
       "/images/DSC01549.JPG",
-      "/images/47134afb-9fda-46fc-a9af-5c5030fa518b.avif",
     ],
-    description: "Emotionale Markengeschichte mit Fokus auf modernste Sony FX3 Optik und rhythmisches Editing.",
+    description: "Emotionale Markengeschichte mit Fokus auf modernste Sony FX3 Optik, kraftvolle Automobilaufnahmen und rhythmisches Editing.",
+  },
+  {
+    slug: "drei-stimmen",
+    title: "Drei Stimmen",
+    category: "Event / Live-Konzert",
+    year: "2026",
+    image: "/images/drei-stimmen-auf-der-buehne.png",
+    stills: [
+      "/images/drei-stimmen-auf-der-buehne.png",
+      "/images/cinematic-flames.jpg",
+    ],
+    description: "Atmosphärische Live-Konzertaufnahmen und emotionale Bühnen-Momente mit packendem Sounddesign und cineastischem Bühnenlicht.",
   },
   {
     slug: "silent-horizons",
@@ -58,4 +78,3 @@ export const sampleProjects: Project[] = [
     description: "Hinter den Kulissen: Ein authentischer Einblick in Handwerk, Präzision und filmische Leidenschaft.",
   },
 ];
-

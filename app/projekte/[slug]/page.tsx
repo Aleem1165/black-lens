@@ -51,12 +51,13 @@ async function ProjectDetailContent({ params }: Props) {
   const nextProject = sampleProjects[(projectIndex + 1) % sampleProjects.length];
 
   return (
-    <div className="bg-cinematic-black text-warm-white min-h-screen py-16 px-4 sm:px-8 lg:px-12">
+    <div className="bg-cinematic-black text-warm-white min-h-screen pt-28 pb-16 sm:pt-36 sm:pb-20 px-4 sm:px-8 lg:px-12">
       <div className="max-w-5xl mx-auto">
         <ProjectDetailHero
           title={project.title}
           category={project.category}
           image={project.image}
+          video={project.video}
         />
         <ProjectStorySection description={project.description} />
         <ProjectGallerySection

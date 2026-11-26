@@ -7,7 +7,6 @@ import { usePathname } from "next/navigation";
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
 
@@ -43,20 +42,6 @@ export default function Navbar() {
     return () => window.removeEventListener("resize", handleResize);
   }, [mobileMenuOpen]);
 
-  // Track scroll position to enhance background blur & styling
-  useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 20) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   const navLinks = [
     { name: "Projekte", href: "/projekte" },
@@ -67,10 +52,7 @@ export default function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-all duration-300 ${scrolled
-        ? "bg-cinematic-black/80 backdrop-blur-xl border-b border-white/10 shadow-lg shadow-black/50"
-        : "bg-cinematic-black/40 backdrop-blur-sm border-b border-white/5"
-        }`}
+      className="fixed top-0 inset-x-0 z-50 bg-cinematic-black/25 backdrop-blur-md border-b border-white/5 transition-all duration-300"
     >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-6 lg:px-10 h-20 flex items-center justify-between gap-4">
 

@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function UeberUnsPage() {
   return (
-    <div className="bg-cinematic-black text-warm-white min-h-screen py-16 px-4 sm:px-8 lg:px-12">
+    <div className="bg-cinematic-black text-warm-white min-h-screen pt-28 pb-16 sm:pt-36 sm:pb-20 px-4 sm:px-8 lg:px-12">
       <div className="max-w-[1400px] mx-auto">
         <AboutHeroSection />
         <AboutStorySection />

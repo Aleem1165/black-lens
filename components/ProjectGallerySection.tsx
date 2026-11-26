@@ -12,8 +12,7 @@ export default function ProjectGallerySection({
   stills,
   fallbackImage,
 }: ProjectGallerySectionProps) {
-  const still1 = stills?.[0] || fallbackImage;
-  const still2 = stills?.[1] || fallbackImage;
+  const displayStills = stills && stills.length > 0 ? stills : [fallbackImage];
 
   return (
     <div className="py-12 border-t border-white/10 mb-20">
@@ -26,19 +25,16 @@ export default function ProjectGallerySection({
         </h3>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-        <LightboxImage
-          src={still1}
-          alt={`${title} — Film Still 1`}
-          containerClassName="relative aspect-[16/9] rounded-lg overflow-hidden bg-charcoal border border-white/10"
-        />
-        <LightboxImage
-          src={still2}
-          alt={`${title} — Film Still 2`}
-          containerClassName="relative aspect-[16/9] rounded-lg overflow-hidden bg-charcoal border border-white/10"
-        />
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {displayStills.map((still, idx) => (
+          <LightboxImage
+            key={idx}
+            src={still}
+            alt={`${title} — Film Still ${idx + 1}`}
+            containerClassName="relative aspect-[16/9] rounded-lg overflow-hidden bg-charcoal border border-white/10"
+          />
+        ))}
       </div>
     </div>
   );
 }
-
