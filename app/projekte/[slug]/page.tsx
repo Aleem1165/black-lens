@@ -59,7 +59,10 @@ async function ProjectDetailContent({ params }: Props) {
           image={project.image}
           video={project.video}
         />
-        <ProjectStorySection description={project.description} />
+        <ProjectStorySection
+          meta={project.meta}
+          storyParagraphs={project.storyParagraphs}
+        />
         <ProjectGallerySection
           title={project.title}
           stills={project.stills}

@@ -1,11 +1,14 @@
 import React from "react";
+import type { ProjectMeta } from "@/constants/projects";
 
 interface ProjectStorySectionProps {
-  description: string;
+  meta: ProjectMeta[];
+  storyParagraphs: string[];
 }
 
 export default function ProjectStorySection({
-  description,
+  meta,
+  storyParagraphs,
 }: ProjectStorySectionProps) {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 py-12 border-t border-white/10 mb-16">
@@ -18,25 +21,19 @@ export default function ProjectStorySection({
         </h2>
 
         <div className="space-y-3 text-xs uppercase tracking-wider text-muted-grey">
-          <div><strong className="text-warm-white">Kunde:</strong> Independent Production</div>
-          <div><strong className="text-warm-white">Kamera:</strong> Sony FX3 Cinema Line</div>
-          <div><strong className="text-warm-white">Drohne:</strong> DJI Pro Series</div>
-          <div><strong className="text-warm-white">Color:</strong> S-Log3 / Custom LUT</div>
+          {meta.map((item, idx) => (
+            <div key={idx}>
+              <strong className="text-warm-white">{item.label}:</strong> {item.value}
+            </div>
+          ))}
         </div>
       </div>
 
       <div className="lg:col-span-8 space-y-6 text-muted-grey text-base sm:text-lg leading-relaxed font-body">
-        <p>
-          {description}
-        </p>
-        <p>
-          Ziel dieses Projekts war es, echte Emotionen und technische Perfektion zu vereinen. Jede Kamerafahrt, jede Brennweite und jedes Licht-Setting wurde präzise abgestimmt, um eine dichte Atmosphäre zu erschaffen.
-        </p>
-        <p>
-          Die Kombination aus bodennaher Sony FX3 Führung und weitreichenden Drohnenperspektiven erzeugt einen cinematischen Spannungsbogen, der den Zuschauer von der ersten Sekunde an fesselt.
-        </p>
+        {storyParagraphs.map((paragraph, idx) => (
+          <p key={idx}>{paragraph}</p>
+        ))}
       </div>
     </div>
   );
 }
-
