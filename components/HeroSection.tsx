@@ -26,13 +26,13 @@ export default function HeroSection() {
         <HeroEyebrow />
 
         {/* Main Headline: "Stories You Can Feel" in German */}
-        <h1 className="text-4xl sm:text-7xl md:text-8xl font-bold font-headline tracking-tight leading-[0.95] mb-6">
+        <h1 className="mt-10 sm:mt-0 text-4xl sm:text-7xl md:text-8xl font-bold font-headline tracking-tight leading-[0.95] mb-6">
           GESCHICHTEN,<br />
           <span className="text-champagne">DIE MAN FÜHLT.</span>
         </h1>
 
         {/* Slogan & Tagline in German */}
-        <p className="text-base sm:text-xl md:text-2xl text-muted-grey font-body max-w-2xl mx-auto leading-relaxed mb-10">
+        <p className="text-base sm:text-xl md:text-2xl text-muted-grey font-body max-w-2xl mx-auto leading-relaxed mb-14 sm:mb-10">
           Filmproduktion, Drohnenaufnahmen und Schnitt &mdash; mit Leidenschaft für jedes Detail.
         </p>
 

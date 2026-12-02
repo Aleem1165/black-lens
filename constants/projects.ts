@@ -27,7 +27,6 @@ export const sampleProjects: Project[] = [
     stills: [
       "/images/alpine-velocity-drone.jpg",
       "/images/swiss-alps-drone.jpg",
-      "/images/4.png00086400.jpg",
       "/images/22188934-f632-446e-94cf-52e31996e777.avif",
     ],
     description:
@@ -53,7 +52,6 @@ export const sampleProjects: Project[] = [
     video: "/images/Car.mov",
     stills: [
       "/images/DSC01378.JPG",
-      "/images/DSC01379.JPG",
       "/images/DSC01541.JPG",
       "/images/20260313_171129902_iOS.JPG",
       "/images/20260313_171253340_iOS.JPG",
@@ -111,7 +109,6 @@ export const sampleProjects: Project[] = [
       "/images/cinematic-flames.jpg",
       "/images/3.png00086400.jpg",
       "/images/DSC06467.JPG",
-      "/images/49f1d39f-728f-41fa-90f9-ef38f9d39bd4.png",
       "/images/1.png00086400.jpg",
     ],
     description:
