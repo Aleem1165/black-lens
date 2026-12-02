@@ -2,7 +2,7 @@ import React from "react";
 
 export default function AboutDreamQuote() {
   return (
-    <div className="relative overflow-hidden w-fit max-w-5xl mx-auto bg-gradient-to-br from-charcoal/55 via-charcoal/45 to-cinematic-black/60 backdrop-blur-2xl rounded-2xl sm:rounded-3xl px-8 sm:px-16 py-10 sm:py-16 text-center my-20 shadow-2xl shadow-black/70">
+    <div className="relative overflow-hidden w-fit max-w-5xl mx-auto bg-gradient-to-br from-charcoal/55 via-charcoal/45 to-cinematic-black/60 backdrop-blur-2xl rounded-2xl sm:rounded-3xl px-4 py-7 sm:px-10 sm:py-12 lg:px-16 lg:py-14 text-center my-12 sm:my-20 shadow-2xl shadow-black/70">
       {/* Subtle Ambient Radial Highlight in Top-Right */}
       <div
         aria-hidden="true"
@@ -19,22 +19,22 @@ export default function AboutDreamQuote() {
 
       <div className="relative z-10">
         {/* Heading with Hairlines */}
-        <div className="inline-flex items-center justify-center gap-3 sm:gap-4 text-champagne text-xs uppercase tracking-[0.25em] font-semibold mb-6">
+        <div className="inline-flex items-center justify-center gap-2 sm:gap-4 text-champagne text-[10px] sm:text-xs uppercase tracking-[0.18em] sm:tracking-[0.25em] font-semibold mb-4 sm:mb-6">
           <span
             aria-hidden="true"
-            className="inline-block h-px bg-gradient-to-r from-transparent to-champagne/60 w-8 sm:w-14"
+            className="inline-block h-px bg-gradient-to-r from-transparent to-champagne/60 w-5 sm:w-14"
           />
-          <span>DIE VISION DAHINTER</span>
+          <span className="whitespace-nowrap">DIE VISION DAHINTER</span>
           <span
             aria-hidden="true"
-            className="inline-block h-px bg-gradient-to-l from-transparent to-champagne/60 w-8 sm:w-14"
+            className="inline-block h-px bg-gradient-to-l from-transparent to-champagne/60 w-5 sm:w-14"
           />
         </div>
 
-        <blockquote className="text-2xl sm:text-4xl md:text-5xl font-headline font-bold text-warm-white leading-tight max-w-4xl mx-auto mb-8">
+        <blockquote className="text-lg sm:text-2xl md:text-3xl lg:text-4xl font-headline font-bold text-warm-white leading-snug sm:leading-tight max-w-4xl mx-auto mb-5 sm:mb-8">
           &bdquo;MEIN TRAUM IST ES, EINES TAGES EINEN EIGENEN SPIELFILM AUF DIE GROSSE LEINWAND ZU BRINGEN.&ldquo;
         </blockquote>
-        <div className="text-muted-grey text-sm tracking-wide">
+        <div className="text-muted-grey text-xs sm:text-sm tracking-wide">
           &mdash; <span className="text-warm-white font-medium">Timo</span>, Gründer von BlackLens
         </div>
       </div>

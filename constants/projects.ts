@@ -83,9 +83,10 @@ export const sampleProjects: Project[] = [
     image: "/images/drei-stimmen-auf-der-buehne.png",
     stills: [
       "/images/drei-stimmen-auf-der-buehne.png",
+      "/images/DSC06467.JPG",
       "/images/cinematic-flames.jpg",
-      "/images/1.png00086401.jpg",
-      "/images/6.png00086401.jpg",
+      "/images/3.png00086400.jpg",
+      "/images/407b3e5e-c98e-4357-b27b-da9407fcea09.avif",
     ],
     description:
       "Cineastische Aufnahmen einer Live-Performance mit Fokus auf die Künstler JMS, BNYA und KOSTA, die Atmosphäre und die Energie auf der Bühne.",

@@ -19,11 +19,11 @@ export default function ProjectGallerySection({
     uniqueStills.length >= 6
       ? uniqueStills
       : uniqueStills.length === 1
-      ? Array(6).fill(uniqueStills[0])
-      : [...uniqueStills, ...uniqueStills];
+        ? Array(6).fill(uniqueStills[0])
+        : [...uniqueStills, ...uniqueStills];
 
   const totalRing = ringStills.length;
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(2);
   const [lightboxSrc, setLightboxSrc] = useState<string | null>(null);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
 
@@ -104,16 +104,16 @@ export default function ProjectGallerySection({
               borderClass = "border-champagne/40";
             } else if (offset === -1) {
               transformClass =
-                "-translate-x-[36%] sm:-translate-x-[60%] scale-[0.82] opacity-85 brightness-80 hover:brightness-100 z-20 shadow-xl shadow-black/70 cursor-pointer";
+                "-translate-x-[48%] sm:-translate-x-[60%] scale-[0.82] opacity-85 brightness-80 hover:brightness-100 z-20 shadow-xl shadow-black/70 cursor-pointer";
             } else if (offset === 1) {
               transformClass =
-                "translate-x-[36%] sm:translate-x-[60%] scale-[0.82] opacity-85 brightness-80 hover:brightness-100 z-20 shadow-xl shadow-black/70 cursor-pointer";
+                "translate-x-[48%] sm:translate-x-[60%] scale-[0.82] opacity-85 brightness-80 hover:brightness-100 z-20 shadow-xl shadow-black/70 cursor-pointer";
             } else if (offset === -2) {
               transformClass =
-                "-translate-x-[66%] sm:-translate-x-[106%] scale-[0.66] opacity-55 brightness-65 hover:brightness-90 z-10 shadow-lg shadow-black/60 cursor-pointer hidden sm:block";
+                "-translate-x-[84%] sm:-translate-x-[106%] scale-[0.66] opacity-55 brightness-65 hover:brightness-90 z-10 shadow-lg shadow-black/60 cursor-pointer";
             } else if (offset === 2) {
               transformClass =
-                "translate-x-[66%] sm:translate-x-[106%] scale-[0.66] opacity-55 brightness-65 hover:brightness-90 z-10 shadow-lg shadow-black/60 cursor-pointer hidden sm:block";
+                "translate-x-[84%] sm:translate-x-[106%] scale-[0.66] opacity-55 brightness-65 hover:brightness-90 z-10 shadow-lg shadow-black/60 cursor-pointer";
             }
 
             // Hide far-off slides cleanly
@@ -142,7 +142,7 @@ export default function ProjectGallerySection({
                     setLightboxSrc(src);
                   }
                 }}
-                className={`group absolute w-[74%] sm:w-[46%] md:w-[42%] aspect-[16/9] rounded-xl overflow-hidden bg-charcoal border ${borderClass} transition-all duration-500 ease-out ${transformClass}`}
+                className={`group absolute w-[58%] sm:w-[46%] md:w-[42%] aspect-[16/9] rounded-xl overflow-hidden bg-charcoal border ${borderClass} transition-all duration-500 ease-out ${transformClass}`}
               >
                 <img
                   src={src}
@@ -175,24 +175,24 @@ export default function ProjectGallerySection({
           })}
         </div>
 
-        {/* Left Arrow Button */}
+        {/* Left Arrow Button (Hidden on Mobile, Visible on sm+) */}
         <button
           type="button"
           onClick={handlePrev}
           aria-label="Vorheriges Bild"
-          className="absolute left-1 sm:left-3 top-1/2 -translate-y-1/2 z-40 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-cinematic-black/90 border border-white/20 text-warm-white hover:bg-champagne hover:text-cinematic-black hover:border-champagne transition-all duration-300 flex items-center justify-center shadow-xl cursor-pointer"
+          className="hidden sm:flex absolute left-3 top-1/2 -translate-y-1/2 z-40 w-11 h-11 rounded-full bg-cinematic-black/90 border border-white/20 text-warm-white hover:bg-champagne hover:text-cinematic-black hover:border-champagne transition-all duration-300 items-center justify-center shadow-xl cursor-pointer"
         >
           <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.2">
             <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
           </svg>
         </button>
 
-        {/* Right Arrow Button */}
+        {/* Right Arrow Button (Hidden on Mobile, Visible on sm+) */}
         <button
           type="button"
           onClick={handleNext}
           aria-label="Nächstes Bild"
-          className="absolute right-1 sm:right-3 top-1/2 -translate-y-1/2 z-40 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-cinematic-black/90 border border-white/20 text-warm-white hover:bg-champagne hover:text-cinematic-black hover:border-champagne transition-all duration-300 flex items-center justify-center shadow-xl cursor-pointer"
+          className="hidden sm:flex absolute right-3 top-1/2 -translate-y-1/2 z-40 w-11 h-11 rounded-full bg-cinematic-black/90 border border-white/20 text-warm-white hover:bg-champagne hover:text-cinematic-black hover:border-champagne transition-all duration-300 items-center justify-center shadow-xl cursor-pointer"
         >
           <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.2">
             <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
@@ -200,22 +200,30 @@ export default function ProjectGallerySection({
         </button>
       </div>
 
-      {/* Pagination Dots */}
+      {/* Dynamic 5-Dot Indicator (Starts centered at index 2, active dot moves & tapers on sides) */}
       {uniqueStills.length > 1 && (
         <div className="flex items-center justify-center gap-2 mt-4">
-          {uniqueStills.map((_, i) => {
-            const isActive = i === activeUniqueIndex;
+          {[0, 1, 2, 3, 4].map((dotIdx) => {
+            const activeDotPos = activeIndex % 5;
+            const dist = Math.abs(dotIdx - activeDotPos);
+
+            const dotClass =
+              dist === 0
+                ? "w-7 h-2.5 bg-champagne"
+                : dist === 1
+                  ? "w-2.5 h-2.5 bg-white/50 hover:bg-white/80"
+                  : "w-1.5 h-1.5 bg-white/25 hover:bg-white/50";
+
             return (
               <button
-                key={i}
+                key={dotIdx}
                 type="button"
-                onClick={() => setActiveIndex(i)}
-                aria-label={`Bild ${i + 1} anzeigen`}
-                className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                  isActive
-                    ? "w-7 bg-champagne"
-                    : "w-2 bg-white/25 hover:bg-white/50"
-                }`}
+                onClick={() => {
+                  const delta = dotIdx - activeDotPos;
+                  setActiveIndex((prev) => (prev + delta + totalRing) % totalRing);
+                }}
+                aria-label={`Bild ${((activeIndex + (dotIdx - activeDotPos) + totalRing) % uniqueStills.length) + 1} anzeigen`}
+                className={`rounded-full transition-all duration-300 cursor-pointer ${dotClass}`}
               />
             );
           })}

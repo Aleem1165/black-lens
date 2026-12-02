@@ -13,9 +13,9 @@ export default function ProjectNavigationCard({
   nextProject,
 }: ProjectNavigationCardProps) {
   return (
-    <div className="bg-charcoal border border-white/10 rounded-xl p-8 sm:p-12 mb-12">
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
-        <div>
+    <div className="max-w-2xl mx-auto bg-charcoal border border-white/10 rounded-xl p-4 sm:p-8 lg:p-10 mb-12">
+      <div className="flex flex-col min-[420px]:flex-row items-center justify-between gap-5 min-[420px]:gap-6">
+        <div className="text-center min-[420px]:text-left">
           <div className="text-xs uppercase tracking-widest text-muted-grey mb-1">
             NÄCHSTES PROJEKT
           </div>
@@ -25,10 +25,10 @@ export default function ProjectNavigationCard({
           <p className="text-sm text-champagne">{nextProject.category}</p>
         </div>
 
-        <div className="flex items-center gap-4">
+        <div className="w-full min-[420px]:w-auto flex items-center justify-center gap-4 shrink-0">
           <Link
             href={`/projekte/${nextProject.slug}`}
-            className="inline-flex items-center gap-2 group bg-champagne text-cinematic-black font-semibold uppercase tracking-wider px-6 py-3 rounded text-sm transition-all duration-300 hover:opacity-90 hover:-translate-y-[1px] active:translate-y-0 active:scale-[0.98]"
+            className="w-full min-[420px]:w-auto inline-flex items-center justify-center gap-2 group bg-champagne text-cinematic-black font-semibold uppercase tracking-wider px-6 py-3 rounded text-sm transition-all duration-300 hover:opacity-90 hover:-translate-y-[1px] active:translate-y-0 active:scale-[0.98]"
           >
             <span>Weiter</span>
             <svg

@@ -2,7 +2,7 @@ import React from "react";
 
 export default function AboutStorySection() {
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 py-16 border-t border-white/10 mb-20">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 py-12 sm:py-16 border-t border-white/10 mb-16 sm:mb-20 text-center lg:text-left">
       <div className="lg:col-span-5 flex flex-col justify-between">
         <div>
           <div className="text-xs uppercase tracking-[0.25em] text-champagne font-semibold mb-3">
@@ -15,10 +15,10 @@ export default function AboutStorySection() {
 
         {/* Editorial quote taken directly from Timo's bio */}
         <div className="mt-8 pt-6 border-t border-white/10">
-          <blockquote className="text-lg sm:text-xl font-headline italic text-champagne/90 leading-relaxed border-l-2 border-champagne pl-4">
+          <blockquote className="text-lg sm:text-xl font-headline italic text-champagne/90 leading-relaxed lg:border-l-2 border-champagne px-2 lg:pl-4 lg:pr-0">
             &bdquo;Was mit Neugier und einfachen Videos begann, ist &uuml;ber die Jahre zu einer echten Leidenschaft gewachsen.&ldquo;
           </blockquote>
-          <div className="text-xs uppercase tracking-wider text-muted-grey mt-3 pl-4">
+          <div className="text-xs uppercase tracking-wider text-muted-grey mt-3 lg:pl-4">
             Timo &mdash; Gr&uuml;nder BlackLens
           </div>
         </div>
