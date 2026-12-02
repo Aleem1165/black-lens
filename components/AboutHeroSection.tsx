@@ -5,15 +5,15 @@ export default function AboutHeroSection() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-24">
       {/* Left Column: Heading, intro & CTA buttons */}
-      <div className="lg:col-span-7">
-        <h1 className="text-4xl sm:text-6xl font-bold font-headline tracking-tight leading-none mb-6">
+      <div className="lg:col-span-7 text-center lg:text-left">
+        <h1 className="text-[22px] min-[375px]:text-2xl sm:text-5xl md:text-6xl font-bold font-headline tracking-tight leading-[1.1] mb-4 sm:mb-6">
           21 JAHRE.<br />
           <span className="text-champagne">EINE GROSSE VISION.</span>
         </h1>
-        <p className="text-lg sm:text-xl text-muted-grey font-body leading-relaxed mb-8 max-w-xl">
+        <p className="text-sm sm:text-lg md:text-xl text-muted-grey font-body leading-relaxed mb-8 max-w-xl mx-auto lg:mx-0">
           Ich mache Videos seit meiner Kindheit. Heute möchte ich wachsen, professioneller arbeiten und mit BlackLens eine eigene filmische Handschrift entwickeln.
         </p>
-        <div className="flex flex-wrap gap-4">
+        <div className="flex flex-wrap justify-center lg:justify-start gap-4">
           <Link
             href="/kontakt"
             className="inline-flex items-center gap-2 group bg-champagne text-cinematic-black font-semibold uppercase tracking-wider px-6 py-3.5 rounded text-sm transition-all duration-300 hover:opacity-90 hover:-translate-y-[1px] active:translate-y-0 active:scale-[0.98]"
@@ -47,7 +47,7 @@ export default function AboutHeroSection() {
             alt="Timo mit Sony FX3 Cinema Kamera"
             className="w-full h-full object-cover object-top"
           />
-          <div className="absolute bottom-0 inset-x-0 p-6 bg-gradient-to-t from-cinematic-black/90 to-transparent">
+          <div className="absolute bottom-0 inset-x-0 p-4 sm:p-6 bg-gradient-to-t from-cinematic-black/90 to-transparent">
             <div className="text-xs tracking-wider uppercase text-champagne font-semibold mb-1">
               Founder &amp; Filmemacher
             </div>

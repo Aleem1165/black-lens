@@ -86,7 +86,7 @@ export default function ContactInfo() {
   return (
     <div className="lg:col-span-5">
       {/* Headline & Description from Presentation Slides 16 & 17 */}
-      <div className="mb-10">
+      <div className="mb-10 text-center lg:text-left">
         <h1 className="text-3xl sm:text-4xl lg:text-[44px] xl:text-5xl font-bold font-headline tracking-tight leading-tight mb-6">
           LASS UNS ETWAS<br />
           <span className="text-champagne">SCHAFFEN.</span>
