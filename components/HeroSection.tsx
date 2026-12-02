@@ -4,7 +4,7 @@ import HeroEyebrow from "@/components/HeroEyebrow";
 
 export default function HeroSection() {
   return (
-    <section className="relative min-h-screen flex flex-col justify-center items-center px-4 sm:px-8 lg:px-12 overflow-hidden">
+    <section className="relative min-h-[85vh] sm:min-h-screen flex flex-col justify-start sm:justify-center items-center px-4 sm:px-8 lg:px-12 overflow-hidden">
       {/* Background Film Still / Ambient Looping Drone Video with Cinematic Gradient Overlay */}
       <div className="absolute inset-0 z-0">
         <video
@@ -21,7 +21,7 @@ export default function HeroSection() {
       </div>
 
       {/* Hero Content positioned comfortably below the fixed frosted header */}
-      <div className="relative z-10 max-w-6xl mx-auto text-center pt-28 pb-16 sm:pt-36 sm:pb-24">
+      <div className="relative z-10 max-w-6xl mx-auto text-center pt-24 pb-12 sm:pt-36 sm:pb-24">
         {/* Animated Typing & Gliding Eyebrow */}
         <HeroEyebrow />
 
